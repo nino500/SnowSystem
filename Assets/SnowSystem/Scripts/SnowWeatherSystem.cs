@@ -14,7 +14,7 @@ public class SnowWeatherSystem : MonoBehaviour
 
     [Header("覆雪参数")] public float _GlobalSnowProgress = 0.4f;//全局雪进度
 
-    public float maxSnowThickness = 1.0f;
+    public float maxSnowThickness = 0.5f;
     
 
 
@@ -25,7 +25,7 @@ public class SnowWeatherSystem : MonoBehaviour
    private readonly int _TopDownHeightRTId = Shader.PropertyToID("_TopDownHeightRT");
    
    //雪地参数
-   private readonly int _GlobalSnowCoverageId = Shader.PropertyToID("_GlobalSnowCoverage");  
+   private readonly int GlobalSnowCoverageId = Shader.PropertyToID("_GlobalSnowCoverage");  
    private readonly int GlobalSnowThicknessId = Shader.PropertyToID("_GlobalSnowThickness");
 
     
@@ -78,7 +78,7 @@ public class SnowWeatherSystem : MonoBehaviour
         float SnowThicknessFactor = Mathf.Clamp01((_GlobalSnowProgress-0.4f)/0.6f);
         
         Shader.SetGlobalFloat(GlobalSnowThicknessId,SnowThicknessFactor*maxSnowThickness);
-        Shader.SetGlobalFloat(_GlobalSnowCoverageId,_GlobalSnowCoverage);
+        Shader.SetGlobalFloat(GlobalSnowCoverageId,_GlobalSnowCoverage);
 
     }
 }

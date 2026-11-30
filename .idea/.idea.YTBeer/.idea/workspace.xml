@@ -13,12 +13,14 @@
     <list default="true" id="047f8d2e-d39c-4c75-a00f-8e707eb8a90e" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/URP-HighFidelity-Renderer.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/URP-HighFidelity-Renderer.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/URP-HighFidelity.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/URP-HighFidelity.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Stairs.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Stairs.mat" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/SnowWeatherSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/SnowWeatherSystem.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowEnvironmentLit.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowEnvironmentLit.shader" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Step_01_Debug.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Step_01_Debug.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/RT/New Render Texture.renderTexture" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/RT/New Render Texture.renderTexture.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +40,10 @@
     <setting file="file://$PROJECT_DIR$/Assets/Project/Skybox/CustomSkybox.shader" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowEnvironmentLit.shader" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowTrailAccumulate.shader" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/WriteFootDepth.shader" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/WriteTopDownHeight.shader" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.kitwright.unity.mcp@53a396bccb/Editor/Tools/Builtins/ScriptExecutionFunctions.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.core@14.0.12/Runtime/Volume/VolumeParameter.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.core@14.0.12/ShaderLibrary/SpaceTransforms.hlsl" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@14.0.12/Editor/ShaderGraph/Includes/ShadowCasterPass.hlsl" root0="SKIP_HIGHLIGHTING" />
@@ -147,7 +152,8 @@
       <workItem from="1795683219029" duration="8342000" />
       <workItem from="1795698195719" duration="7740000" />
       <workItem from="1795849889336" duration="10272000" />
-      <workItem from="1795863708364" duration="2271000" />
+      <workItem from="1795863708364" duration="13297000" />
+      <workItem from="1796005116563" duration="787000" />
     </task>
     <servers />
   </component>

@@ -147,7 +147,7 @@ Material:
     - _SlopeThreshold: 0.05
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
-    - _SnowTiling: 1
+    - _SnowTiling: 0.3
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
