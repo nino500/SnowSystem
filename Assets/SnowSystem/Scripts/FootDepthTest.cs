@@ -105,6 +105,8 @@ public class FootDepthTest : MonoBehaviour
         pingRT = pongRT;
         pongRT = temp;
 
+        
+        
         if (debugUI != null)
         {
             debugUI.texture = pingRT;

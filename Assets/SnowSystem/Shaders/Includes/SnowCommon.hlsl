@@ -80,14 +80,14 @@ float GetSnowMask(float3 basePosWS,float3 normalWS,float slopeThreshold,float sl
 
 
 //统一使用UV采样入口
-float2 SampleSnowTrack(float2 uv)
+float4 SampleSnowTrack(float2 uv)
 {
-    return SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).rg;
+    return SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0);
 }
 
 //函数重载，给外界basePosWS接口，比如SnowShading模块
 
-float2 SampleSnowTrack(float3 basePosWS)
+float4 SampleSnowTrack(float3 basePosWS)
 {
     float2 uv;
     if (!TryWorldToUV(basePosWS,uv))return 0.0;
@@ -102,7 +102,7 @@ float2 SampleSnowTrack(float3 basePosWS)
 float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹陷和边缘堆积
 {
     
-    float2 snowTrack = SampleSnowTrack(uv);
+    float4 snowTrack = SampleSnowTrack(uv);
     
     //v0.5 depression
     float depression = snowTrack.r;
@@ -136,7 +136,8 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
 
 
 //v0.5 法线重建:需要区分物体（是否进行顶点偏移）
-float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeThreshold,float slopeSmoothness)
+float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeThreshold,
+    float slopeSmoothness,float normalStrength)
 {    
     float2 uv;
     float3 originalNormal = normalWS;
@@ -169,9 +170,9 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
     float dHdz  =(hU-hD)/worldSpan;
     
     float3 RecNormal = normalize(float3(
-                originalNormal.x - dHdx,
+                originalNormal.x - dHdx*normalStrength,
                 originalNormal.y,
-                originalNormal.z)
+                originalNormal.z - dHdz*normalStrength)
     ); 
     
     return RecNormal;

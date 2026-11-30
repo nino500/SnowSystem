@@ -55,12 +55,16 @@ Material:
     m_Ints: []
     m_Floats:
     - _BaseTiling: 10
+    - _CompactedSmoothness: 0.488
     - _EnableVertexSnow: 1
     - _HeightContrast: 0.09
     - _SlopeSmoothness: 0.194
     - _SlopeThreshold: 0.07
     - _SnowTiling: 1
+    - _TrackEraseStrength: 0
+    - _TrackNormalStrength: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CompactedTint: {r: 0.95283014, g: 0.972611, b: 1, a: 1}
     - _SnowColor: {r: 0.92, g: 0.94, b: 0.97, a: 1}
   m_BuildTextureStacks: []

@@ -23,7 +23,10 @@ float3 Hash33(float3 p)
 
 
 //v0.2 雪花闪烁和次表面散射sss
-half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,half3 lightColor,float3 viewDirWS,float shadowAttenuation,float snowCoverage)
+//v0.6 接入压实度
+half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,
+    half3 lightColor,float3 viewDirWS,float shadowAttenuation,float snowCoverage,
+    float compaction)
 {
     
     //雪材质权重过低，直接返回，不进行复杂效果计算
@@ -40,7 +43,7 @@ half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,h
     //sss color
     half3 sssColor = half3(0.16, 0.28, 0.45);
     
-    half3 sss = sssColor*lightColor*(0.18*wrapNdotL + backScatterFactor*0.25);
+    half3 sss = sssColor*lightColor*(0.18*wrapNdotL + backScatterFactor*0.25)*(1.0+compaction*0.4);//compaction越高投射越明显
     
     
     
@@ -51,7 +54,7 @@ half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,h
     float3 randNormal = normalize(normalWS + (Hash33(cell) - 0.5) * 1.5);
     float3 halfVec = normalize(mainLightDir + viewDirWS);
     float sparkle = pow(saturate(dot(randNormal, halfVec)), 128.0);
-    sparkle = smoothstep(0.55, 0.95, sparkle) * shadowAttenuation * distFade;
+    sparkle = smoothstep(0.55, 0.95, sparkle) * shadowAttenuation * distFade*(1.0-compaction*0.85);//compaction提高，闪烁减弱
     
     
     
@@ -68,8 +71,9 @@ half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,h
 
 SnowSurfaceOutput GetSnowSurfaceOutput(half3 baseAlbedo,half3 baseNormalTS,half baseSmoothness,
     half3 snowAlbedo,half3 snowNormalTS,float snowSmoothness,float baseHeight,float heightContrast,
-    float3 basePosWS,float3 normalWS,float _SlopeThreshold,float _SlopeSmoothness,
-    Light mainLight,float3 viewDirWS)
+    float3 basePosWS,float3 normalWS,float3 macroNormalWS,float _SlopeThreshold,float _SlopeSmoothness,
+    Light mainLight,float3 viewDirWS,
+    float trackEraseStrength, float compactedSmoothness, half3 compactedTint)
     
 {
     
@@ -82,8 +86,12 @@ SnowSurfaceOutput GetSnowSurfaceOutput(half3 baseAlbedo,half3 baseNormalTS,half 
     
     
     //v0.3 交互逻辑
-    float depression = SampleSnowTrack(basePosWS);
-    float erase = saturate(depression/max(0.06,_GlobalSnowThickness));
+    float4 track = SampleSnowTrack(basePosWS);
+    float depression = track.r;
+    float compaction = track.b;
+    
+    //通过控制trackEraseStrength 实现雪地不踩穿，台阶踩穿
+    float erase = saturate(depression/max(0.06,_GlobalSnowThickness))*trackEraseStrength;
     
     float coveringProgress = snowMask*_GlobalSnowCoverage;
     coveringProgress = saturate(coveringProgress - erase*_GlobalSnowCoverage);
@@ -91,15 +99,18 @@ SnowSurfaceOutput GetSnowSurfaceOutput(half3 baseAlbedo,half3 baseNormalTS,half 
     
     snowCoverage = saturate(snowCoverage);
     
+    //v0.6 通过压实度插值雪材质参数
+    //蓬松雪->压平法线 + 高反光光滑度 + 冷蓝色调
+    half3 finalSnowAlbedo = lerp(snowAlbedo,snowAlbedo*compactedTint,compaction);
+    half3 finalSnowSmoothness = lerp(snowSmoothness,compactedSmoothness,compaction);
+    half3 finalSnowNormalTS = lerp(snowNormalTS,half3(0,0,1),compaction*0.7);
     
     
     
-    
-    
-    half3 albedo = lerp(baseAlbedo,snowAlbedo,snowCoverage);
-    half3 normalTS = lerp(baseNormalTS,snowNormalTS,snowCoverage);
-    half smoothness = lerp(baseSmoothness,snowSmoothness,snowCoverage);
-    half3 emission = snowCoverage*ComputeSnowEmission(basePosWS,normalWS,mainLight.direction,mainLight.color,viewDirWS,mainLight.shadowAttenuation,snowCoverage);
+    half3 albedo = lerp(baseAlbedo,finalSnowAlbedo,snowCoverage);
+    half3 normalTS = lerp(baseNormalTS,finalSnowNormalTS,snowCoverage);
+    half smoothness = lerp(baseSmoothness,finalSnowSmoothness,snowCoverage);
+    half3 emission = snowCoverage*ComputeSnowEmission(basePosWS,macroNormalWS,mainLight.direction,mainLight.color,viewDirWS,mainLight.shadowAttenuation,snowCoverage,compaction);
     
     output.albedo = albedo;
     output.normalTS = normalTS;

@@ -5306,7 +5306,7 @@ MonoBehaviour:
   minWordY: 0
   heightRT: {fileID: 8400000, guid: 79b8e8a3e16817d4a87c903044afc5ad, type: 2}
   _GlobalSnowProgress: 1
-  maxSnowThickness: 1
+  maxSnowThickness: 0.5
 --- !u!114 &544699157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5324,7 +5324,7 @@ MonoBehaviour:
   worldY: -10
   fadeSpeed: 0
   bermsStrength: 0.76
-  maxBermsHeight: 0.05
+  maxBermsHeight: 0.15
   accumulateMaterial: {fileID: 2100000, guid: fd907cee595d798449cca3e49c1b3545, type: 2}
   tempRT: {fileID: 8400000, guid: f7c9a14bb6b70454ebac60500fd3a5c7, type: 2}
   pingRT: {fileID: 0}

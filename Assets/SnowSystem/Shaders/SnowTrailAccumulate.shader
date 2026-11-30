@@ -103,8 +103,15 @@ Shader "Custom/SnowTrailAccumulate"
                 
                 float berms  = clamp((avgNeighbor - finalDepth)*_BermsStrength,0.0,_MaxBermsHeight);
                 
+                //3.B通道，压实度。深度超过6cm就计满1。随时间回复
+                float prevComp = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).b - _FadeAmount*3.0);
+                float newComp = saturate(SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(input.uv.x,1.0-input.uv.y)).r/0.06) ;
                 
-                return half4(finalDepth,berms,0.0,1.0);
+                float compaction = max(prevComp,newComp);
+                
+                
+                
+                return half4(finalDepth,berms,compaction,1.0);
                 
             }
             ENDHLSL

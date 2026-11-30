@@ -18,6 +18,13 @@ Shader "SnowSystem/SnowEnvironmentLit"
         [NoScaleOffset] _SnowNormalMap ("Snow Normal (GL)", 2D) = "bump" {}
         [NoScaleOffset] _SnowRoughnessMap ("Snow Roughness (Linear)", 2D) = "white" {}
         _SnowTiling ("Snow Tiling", Float) = 1.0
+        _TrackNormalStrength("重构法线强度",Float) = 1.0
+        
+        
+        [Header(Compaction and Ice Crust)]
+        _TrackEraseStrength ("踩踏露底强度 (地面0=纯雪冰坑, 台阶1=露石)", Range(0, 1)) = 0.0
+        _CompactedSmoothness ("压实冰壳光滑度 (高光)", Range(0, 1)) = 0.82
+        _CompactedTint ("压实冰壳冷蓝调", Color) = (0.68, 0.78, 0.92, 1)
 
         [Header(Snow Masking)]
         _SlopeThreshold ("坡度阈值", Range(0, 1)) = 0.55
@@ -47,6 +54,11 @@ Shader "SnowSystem/SnowEnvironmentLit"
         float _HeightContrast;
         float _SlopeThreshold;
         float _SlopeSmoothness;
+        float _TrackNormalStrength;
+        
+        float _TrackEraseStrength;
+        float _CompactedSmoothness;
+        half4 _CompactedTint;
         
         CBUFFER_END
         
@@ -191,11 +203,17 @@ Shader "SnowSystem/SnowEnvironmentLit"
             
             float3 normalWS = normalize(input.normalWS);
          
-
+             
+            float3 macroNormalWS = GetReconstructedSnowNormal(input.basePosWS,normalWS,
+                _SlopeThreshold,_SlopeSmoothness,_TrackNormalStrength);
+            
+       
+            
                 SnowSurfaceOutput snowSurface = GetSnowSurfaceOutput(baseAlbedo,baseNormalTS,1.0-baseRough,
                     snowAlbedo,snowNormalTS,1.0-snowRough,baseHeight,_HeightContrast,
-                    input.basePosWS,input.normalWS,_SlopeThreshold,_SlopeSmoothness,
-                    mainLight,viewDirWS); //用原始网格法线，主要参与坡度过滤
+                    input.basePosWS,input.normalWS,macroNormalWS,_SlopeThreshold,_SlopeSmoothness,
+                    mainLight,viewDirWS,
+                    _TrackEraseStrength,_CompactedSmoothness,_CompactedTint.rgb); //用原始网格法线，主要参与坡度过滤
             
             
             SurfaceData surfaceData = (SurfaceData)0;
@@ -207,11 +225,7 @@ Shader "SnowSystem/SnowEnvironmentLit"
             surfaceData.metallic = 0.04;
             surfaceData.emission = snowSurface.emission; //snow sss
             
-              
-          
-            
-            float3 macroNormalWS = GetReconstructedSnowNormal(input.basePosWS,normalWS,_SlopeThreshold,_SlopeSmoothness);
-            
+                  
             float4 tangentWS = normalize(input.tangentWS);
             float3 bitangentWS = cross(normalWS,tangentWS.xyz)*tangentWS.w*GetOddNegativeScale();
             float3x3 TBN = float3x3(tangentWS.xyz,bitangentWS,normalWS);
@@ -225,6 +239,7 @@ Shader "SnowSystem/SnowEnvironmentLit"
                 )
                 ); // 组合重构法线和细节/贴图法线！
             
+          
             
             InputData inputData  = (InputData)0;
             inputData.positionWS = input.finalPosWS;

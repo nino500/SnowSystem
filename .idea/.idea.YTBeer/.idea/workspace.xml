@@ -13,9 +13,11 @@
     <list default="true" id="047f8d2e-d39c-4c75-a00f-8e707eb8a90e" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowEnvironmentLit.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowEnvironmentLit.shader" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/WriteFootDepth.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/WriteFootDepth.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowTrailAccumulate.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/SnowTrailAccumulate.shader" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -149,7 +151,7 @@
       <workItem from="1795849889336" duration="10272000" />
       <workItem from="1795863708364" duration="13297000" />
       <workItem from="1796005116563" duration="5889000" />
-      <workItem from="1796024014608" duration="8140000" />
+      <workItem from="1796024014608" duration="14762000" />
     </task>
     <servers />
   </component>
