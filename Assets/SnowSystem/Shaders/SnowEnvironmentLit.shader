@@ -206,7 +206,7 @@ Shader "SnowSystem/SnowEnvironmentLit"
             surfaceData.occlusion = 1.0;
             surfaceData.alpha = 1.0;
             surfaceData.normalTS = snowSurface.normalTS;
-            
+            surfaceData.metallic = 0.04;
             surfaceData.emission = snowSurface.emission; //snow sss
             
               

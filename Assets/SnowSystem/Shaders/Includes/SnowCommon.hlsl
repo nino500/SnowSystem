@@ -9,6 +9,11 @@
 TEXTURE2D(_TopDownHeightRT);
 SAMPLER(sampler_TopDownHeightRT);
 
+//v0.3 BT 正交相机渲染脚底深度图
+TEXTURE2D(_GlobalSnowTrack);
+SAMPLER(sampler_GlobalSnowTrack);
+
+
 float4 _SnowWorldArea; //xy为场景中心位置， z为区域边长，w为1/边长
 float4 _TopDownHeightRange;//相机深度范围x为底面高度，y为总范围
 float _GlobalSnowThickness;//全局雪厚度
@@ -56,6 +61,24 @@ float GetSnowMask(float3 basePosWS,float3 normalWS,float slopeThreshold,float sl
     return sky*slope;
 }
 
+//v0.3 采样雪地轨迹图
+float SampleSnowTrack(float3 positionWS)
+{
+    //1.
+    //世界坐标映射到uv范围
+    //雪地的位置由transform中心决定，所以这里的算的相对位置也是相对中心的
+    //uv范围也要补偿成中心，所以加0.5
+    float2 uv = (positionWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
+    if (uv.x < 0.0||uv.x> 1.0||uv.y < 0.0||uv.y> 1.0) return 1.0;
+    
+    float depression = SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).r;
+    return depression;
+    
+    
+}
+
+
+
 //v0.2 顶点偏移接口：在覆雪遮罩下，根据全局雪厚度偏移顶点。
 //条件编译。
 //主相机和阴影相机都要使用
@@ -64,7 +87,19 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
     
     #if defined(_ENABLE_VERTEX_SNOW)
         float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
-        return _GlobalSnowThickness*snowMask;
+        
+    
+    
+        float snowHeihgt =  _GlobalSnowThickness*snowMask;
+    
+        //v0.3 depression
+        float depression = SampleSnowTrack(basePosWS);
+    
+        return max(0.0,snowHeihgt-depression);
+        
+    
+        
+    
     #else
         return 0.0;
     

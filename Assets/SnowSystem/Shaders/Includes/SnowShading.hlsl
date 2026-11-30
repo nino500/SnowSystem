@@ -79,9 +79,21 @@ SnowSurfaceOutput GetSnowSurfaceOutput(half3 baseAlbedo,half3 baseNormalTS,half 
     float slope = GetSnowSlopeMask(normalWS,_SlopeThreshold,_SlopeSmoothness);
     
     float snowMask = saturate(skyOcclustion*slope);
-    float snowCoverage = snowMask*_GlobalSnowCoverage*(((1.0-baseHeight)+heightContrast) / heightContrast);
+    
+    
+    //v0.3 交互逻辑
+    float depression = SampleSnowTrack(basePosWS);
+    float erase = saturate(depression/max(0.06,_GlobalSnowThickness));
+    
+    float coveringProgress = snowMask*_GlobalSnowCoverage;
+    coveringProgress = saturate(coveringProgress - erase*_GlobalSnowCoverage);
+    float snowCoverage = coveringProgress*(((1.0-baseHeight)+heightContrast) / heightContrast);
     
     snowCoverage = saturate(snowCoverage);
+    
+    
+    
+    
     
     
     half3 albedo = lerp(baseAlbedo,snowAlbedo,snowCoverage);

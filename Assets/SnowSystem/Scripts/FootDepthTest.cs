@@ -22,6 +22,7 @@ public class FootDepthTest : MonoBehaviour
 
     public RawImage debugUI;
     
+    private readonly int GlobalSnowTrackID = Shader.PropertyToID("_GlobalSnowTrack");
     
     // Start is called before the first frame update
     void Start()
@@ -101,7 +102,9 @@ public class FootDepthTest : MonoBehaviour
         {
             debugUI.texture = pingRT;
         }
-
+        
+        
+        Shader.SetGlobalTexture(GlobalSnowTrackID, pingRT);
     }
 
 

@@ -2682,13 +2682,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373055313}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0064562145, y: 0.58432484, z: -0.81142837, w: -0.010339088}
+  m_LocalRotation: {x: -0.0047287815, y: 0.49379823, z: -0.86947966, w: -0.012087559}
   m_LocalPosition: {x: -14.144794, y: 3.2055204, z: -20.4586}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -1008.485, y: -720.29, z: 178.331}
+  m_LocalEulerAnglesHint: {x: -1020.817, y: -360.415, z: 538.171}
 --- !u!1 &380327396 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2623482520892340244, guid: 3e8882ef32fcbe74ca47bd6d40b6d398,
@@ -5305,7 +5305,7 @@ MonoBehaviour:
   maxWorldY: 35
   minWordY: 0
   heightRT: {fileID: 8400000, guid: 79b8e8a3e16817d4a87c903044afc5ad, type: 2}
-  _GlobalSnowProgress: 0.54
+  _GlobalSnowProgress: 1
   maxSnowThickness: 1
 --- !u!114 &544699157
 MonoBehaviour:
