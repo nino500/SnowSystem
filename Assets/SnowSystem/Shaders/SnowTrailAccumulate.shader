@@ -3,8 +3,7 @@ Shader "Custom/SnowTrailAccumulate"
     Properties
     {
         [HideInInspector] _MainTex ("Previous Trail", 2D) = "black" {}
-        _TempRT ("Temp RT", 2D) = "white" {}
-        _FadeAmount("Fade Amount",Float) = 0
+        
     }
 
     SubShader
@@ -43,9 +42,11 @@ Shader "Custom/SnowTrailAccumulate"
             
             //上一帧积累的pingRT
             TEXTURE2D(_MainTex);
+            float4 _MainTex_TexelSize; // Unity自动填入：(1/宽, 1/高, 宽, 高)
             SAMPLER(sampler_MainTex);
             float _FadeAmount;
-
+            float _BermsStrength;
+            float _MaxBermsHeight;
             struct Attributes
             {
                 float3 positionOS : POSITION;
@@ -71,15 +72,40 @@ Shader "Custom/SnowTrailAccumulate"
                 return output;
             }
 
-            half4 frag(Varyings input) : SV_Target
+            
+            float GetCombineDepth(float2 uv)
             {
                 
-                float prev = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).r - _FadeAmount);
-                float current = SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(input.uv.x,1.0-input.uv.y)).r ;
+                float prev = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).r - _FadeAmount);
+                float current = SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(uv.x,1.0-uv.y)).r ;
                 
                 float res = max(prev,current);
                 
-                return half4(res,res,res,1.0);
+                return res;
+            }
+            
+            
+            half4 frag(Varyings input) : SV_Target
+            {
+                
+               //1.R通道，存储累计脚印深度
+                float finalDepth = GetCombineDepth(input.uv);
+                
+                //2.G通道，存储Berms边缘隆起，之后采样并通过snowmask过滤
+                float2  offset = _MainTex_TexelSize.xy * 2.5;
+                
+                float depL = GetCombineDepth(input.uv - float2(offset.x,0.0));
+                float depR = GetCombineDepth(input.uv + float2(offset.x,0.0));
+                float depU = GetCombineDepth(input.uv + float2(0.0,offset.y));
+                float depD = GetCombineDepth(input.uv - float2(0.0,offset.y));
+                
+                float avgNeighbor = 0.25*(depD+depL+depR+depU);
+                
+                float berms  = clamp((avgNeighbor - finalDepth)*_BermsStrength,0.0,_MaxBermsHeight);
+                
+                
+                return half4(finalDepth,berms,0.0,1.0);
+                
             }
             ENDHLSL
         }

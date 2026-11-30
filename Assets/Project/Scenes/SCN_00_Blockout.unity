@@ -5323,6 +5323,8 @@ MonoBehaviour:
   target: {fileID: 917328022}
   worldY: -10
   fadeSpeed: 0
+  bermsStrength: 0.76
+  maxBermsHeight: 0.79
   accumulateMaterial: {fileID: 2100000, guid: fd907cee595d798449cca3e49c1b3545, type: 2}
   tempRT: {fileID: 8400000, guid: f7c9a14bb6b70454ebac60500fd3a5c7, type: 2}
   pingRT: {fileID: 0}

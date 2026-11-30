@@ -62,7 +62,8 @@ float GetSnowMask(float3 basePosWS,float3 normalWS,float slopeThreshold,float sl
 }
 
 //v0.3 采样雪地轨迹图
-float SampleSnowTrack(float3 positionWS)
+//v0.4 新增berms通道
+float2 SampleSnowTrack(float3 positionWS)
 {
     //1.
     //世界坐标映射到uv范围
@@ -71,7 +72,7 @@ float SampleSnowTrack(float3 positionWS)
     float2 uv = (positionWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
     if (uv.x < 0.0||uv.x> 1.0||uv.y < 0.0||uv.y> 1.0) return 1.0;
     
-    float depression = SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).r;
+    float2 depression = SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).rg;
     return depression;
     
     
@@ -93,9 +94,12 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
         float snowHeihgt =  _GlobalSnowThickness*snowMask;
     
         //v0.3 depression
-        float depression = SampleSnowTrack(basePosWS);
+        float2 snowTrack = SampleSnowTrack(basePosWS);
+        float depression = snowTrack.r;
+        //v0.4 berms
+        float berms = snowTrack.g*saturate(snowHeihgt/0.03); //mask筛选，保证无雪的地方没有隆起
     
-        return max(0.0,snowHeihgt-depression);
+        return max(0.0,snowHeihgt-snowTrack) + berms;
         
     
         
