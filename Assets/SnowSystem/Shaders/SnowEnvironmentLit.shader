@@ -183,21 +183,19 @@ Shader "SnowSystem/SnowEnvironmentLit"
                 shadowCoord = TransformWorldToShadowCoord(input.finalPosWS);
             #endif
             
-                 float3 normalWS = normalize(input.normalWS);
-            float4 tangentWS = normalize(input.tangentWS);
-            float3 bitangentWS = cross(normalWS,tangentWS.xyz)*tangentWS.w*GetOddNegativeScale();
-            float3x3 TBN = float3x3(tangentWS.xyz,bitangentWS,normalWS);
-            
+                 
+         
             
             Light mainLight = GetMainLight(shadowCoord);
             float3 viewDirWS = GetWorldSpaceNormalizeViewDir(input.finalPosWS);
             
-            
+            float3 normalWS = normalize(input.normalWS);
+         
 
                 SnowSurfaceOutput snowSurface = GetSnowSurfaceOutput(baseAlbedo,baseNormalTS,1.0-baseRough,
                     snowAlbedo,snowNormalTS,1.0-snowRough,baseHeight,_HeightContrast,
                     input.basePosWS,input.normalWS,_SlopeThreshold,_SlopeSmoothness,
-                    mainLight,viewDirWS);
+                    mainLight,viewDirWS); //用原始网格法线，主要参与坡度过滤
             
             
             SurfaceData surfaceData = (SurfaceData)0;
@@ -210,12 +208,30 @@ Shader "SnowSystem/SnowEnvironmentLit"
             surfaceData.emission = snowSurface.emission; //snow sss
             
               
-       
+          
+            
+            float3 macroNormalWS = GetReconstructedSnowNormal(input.basePosWS,normalWS,_SlopeThreshold,_SlopeSmoothness);
+            
+            float4 tangentWS = normalize(input.tangentWS);
+            float3 bitangentWS = cross(normalWS,tangentWS.xyz)*tangentWS.w*GetOddNegativeScale();
+            float3x3 TBN = float3x3(tangentWS.xyz,bitangentWS,normalWS);
+            
+            float3 microNormalWS = TransformTangentToWorld(snowSurface.normalTS,TBN,true);
+            
+            float3 finalNormalWS = normalize(float3(
+                macroNormalWS.x + (microNormalWS.x - normalWS.x),
+                macroNormalWS.y,
+                macroNormalWS.z + (microNormalWS.z - normalWS.z)
+                )
+                ); // 组合重构法线和细节/贴图法线！
+            
             
             InputData inputData  = (InputData)0;
             inputData.positionWS = input.finalPosWS;
             inputData.positionCS = input.positionCS;
-            inputData.normalWS = NormalizeNormalPerPixel(TransformTangentToWorld(surfaceData.normalTS,TBN,true));
+            inputData.normalWS = NormalizeNormalPerPixel(finalNormalWS);
+           
+            
             inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.finalPosWS);
             inputData.bakedGI = SampleSH(inputData.normalWS);
             inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);

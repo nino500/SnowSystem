@@ -69,23 +69,21 @@ Shader "Custom/WriteFootDepth"
                  //世界坐标映射到uv范围
                 //雪地的位置由transform中心决定，所以这里的算的相对位置也是相对中心的
                 //uv范围也要补偿成中心，所以加0.5
-                float2 uv = (input.positionWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
-                if (uv.x < 0.0||uv.x> 1.0||uv.y < 0.0||uv.y> 1.0) return 1.0;
+                float2 uv;
+                if (!TryWorldToUV(input.positionWS,uv)) return 0.0;
     
                 //2.
                 //在高度图中取出归一化高度，还原成真实世界高度Y
-                float normalHeight = SAMPLE_TEXTURE2D_LOD(_TopDownHeightRT,sampler_TopDownHeightRT,uv,0).r;
-                float heightY = normalHeight*_TopDownHeightRange.y + _TopDownHeightRange.x;
-                
+                float heightY = SampleTopDownY(uv);
                 //3.算出覆雪mask
                 float skyOcclusion =  smoothstep(heightY-0.45,heightY-0.15,input.positionWS.y);
                 
-                
                 //4.算出雪地世界高度
-                float surfaceY = heightY*skyOcclusion;
+                float surfaceY = heightY;
                 float topY = surfaceY + _GlobalSnowThickness;
                 
-                float depth = clamp(topY - input.positionWS.y, 0.0,_GlobalSnowThickness);
+                float depth = clamp(topY - input.positionWS.y, 0.0,_GlobalSnowThickness)*skyOcclusion;
+                //snowMask遮罩，如果被遮挡那么直接为0，depth计入0
                 
                 
                 

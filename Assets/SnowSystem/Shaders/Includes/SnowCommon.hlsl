@@ -13,36 +13,53 @@ SAMPLER(sampler_TopDownHeightRT);
 TEXTURE2D(_GlobalSnowTrack);
 SAMPLER(sampler_GlobalSnowTrack);
 
-
+float4 _GlobalSnowTrack_TexelSize; 
 float4 _SnowWorldArea; //xy为场景中心位置， z为区域边长，w为1/边长
 float4 _TopDownHeightRange;//相机深度范围x为底面高度，y为总范围
 float _GlobalSnowThickness;//全局雪厚度
 float _GlobalSnowCoverage;  // [v0.2 新增] 全局铺开率 (0~1)
 
 
-//v0.1计算当前位置是否露天
-float GetSkyOcclusion(float3 basePosWS)
+//v0.5 World->uv 归一化映射复用
+bool TryWorldToUV(float3 basePosWS,out float2 uv)
 {
     //1.
     //世界坐标映射到uv范围
     //雪地的位置由transform中心决定，所以这里的算的相对位置也是相对中心的
     //uv范围也要补偿成中心，所以加0.5
-    float2 uv = (basePosWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
-    if (uv.x < 0.0||uv.x> 1.0||uv.y < 0.0||uv.y> 1.0) return 1.0;
-    
-    //2.
+     uv = (basePosWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
+    return (uv.x >= 0.0||uv.x < 1.0||uv.y >= 0.0||uv.y < 1.0);
+}
+
+
+//v0.5 获取世界高度
+float SampleTopDownY(float2 uv)
+{
     //在高度图中取出归一化高度，还原成真实世界高度Y
     float normalHeight = SAMPLE_TEXTURE2D_LOD(_TopDownHeightRT,sampler_TopDownHeightRT,uv,0).r;
     float topY = normalHeight*_TopDownHeightRange.y + _TopDownHeightRange.x;
+    return topY;
+}
+
+
+
+
+//v0.1计算当前位置是否露天
+float GetSkyOcclusion(float3 basePosWS)
+{
+    
+    //1.world -> uv 归一化映射
+    float2 uv;
+    if (!TryWorldToUV(basePosWS,uv))return 1.0;
+    
+    //2.采样高度
+    float topY = SampleTopDownY(uv);
     
     //3.
     //类shadodwmap方式，判断是否遮挡
     //给了一个容忍范围，在-0.45以下判断为被遮挡
     return smoothstep(topY-0.45,topY-0.15,basePosWS.y);
-    
-    
 
-    
 }
 
 //v0.2 斜坡阈值遮罩，Shading和Vertex Offset都要用
@@ -61,21 +78,38 @@ float GetSnowMask(float3 basePosWS,float3 normalWS,float slopeThreshold,float sl
     return sky*slope;
 }
 
+
+//统一使用UV采样入口
+float2 SampleSnowTrack(float2 uv)
+{
+    return SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).rg;
+}
+
+//函数重载，给外界basePosWS接口，比如SnowShading模块
+
+float2 SampleSnowTrack(float3 basePosWS)
+{
+    float2 uv;
+    if (!TryWorldToUV(basePosWS,uv))return 0.0;
+    return SampleSnowTrack(uv);
+}
+
+
+
 //v0.3 采样雪地轨迹图
 //v0.4 新增berms通道
-float2 SampleSnowTrack(float3 positionWS)
+//v0.5 升级成计算最终雪高，给顶点偏移和法线复用。统一使用UV采样，方便基于TexelSize偏移。
+float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹陷和边缘堆积
 {
-    //1.
-    //世界坐标映射到uv范围
-    //雪地的位置由transform中心决定，所以这里的算的相对位置也是相对中心的
-    //uv范围也要补偿成中心，所以加0.5
-    float2 uv = (positionWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
-    if (uv.x < 0.0||uv.x> 1.0||uv.y < 0.0||uv.y> 1.0) return 1.0;
     
-    float2 depression = SAMPLE_TEXTURE2D_LOD(_GlobalSnowTrack,sampler_GlobalSnowTrack,uv,0).rg;
-    return depression;
+    float2 snowTrack = SampleSnowTrack(uv);
     
+    //v0.5 depression
+    float depression = snowTrack.r;
+    //v0.5 berms
+    float berms = snowTrack.g*saturate(baseSnowHeight/0.03); //mask筛选，保证无雪的地方没有隆起
     
+    return max(0.0,baseSnowHeight-depression) + berms;
 }
 
 
@@ -87,31 +121,65 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
 {
     
     #if defined(_ENABLE_VERTEX_SNOW)
-        float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
-        
+    float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
+    float baseSnowHeight =  _GlobalSnowThickness*snowMask;
+    float2 uv;
+    if (!TryWorldToUV(basePosWS,uv))return 0.0;
     
-    
-        float snowHeihgt =  _GlobalSnowThickness*snowMask;
-    
-        //v0.3 depression
-        float2 snowTrack = SampleSnowTrack(basePosWS);
-        float depression = snowTrack.r;
-        //v0.4 berms
-        float berms = snowTrack.g*saturate(snowHeihgt/0.03); //mask筛选，保证无雪的地方没有隆起
-    
-        return max(0.0,snowHeihgt-snowTrack) + berms;
-        
-    
-        
-    
+    return GetSnowHeightByUV(uv,baseSnowHeight);
     #else
         return 0.0;
-    
-    
     #endif
     
 }
 
+
+
+//v0.5 法线重建:需要区分物体（是否进行顶点偏移）
+float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeThreshold,float slopeSmoothness)
+{    
+    float2 uv;
+    float3 originalNormal = normalWS;
+    if (!TryWorldToUV(basePosWS,uv)) return originalNormal; 
+        
+    float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
+    
+    
+    #if defined(_ENABLE_VERTEX_SNOW)
+    float baseSnowHeight =  _GlobalSnowThickness*snowMask;
+    #else
+    float baseSnowHeight = min(0.025,_GlobalSnowCoverage*0.025)*snowMask; //根据进度给硬表面物体一个虚拟雪厚
+    #endif
+    if (baseSnowHeight < 0.001) return  originalNormal;
+    
+    
+    
+    float2 texelSize = _GlobalSnowTrack_TexelSize.x>0.0?_GlobalSnowTrack_TexelSize.xy:float2(1/1024,1/1024);
+    
+    float2 offset = texelSize*1.5;
+    float worldSpan = _SnowWorldArea.z*offset.x*2.0;
+    
+    //开始邻近采样比较
+    float hL  = GetSnowHeightByUV(uv - float2(offset.x,0.0),baseSnowHeight);
+    float hR  = GetSnowHeightByUV(uv + float2(offset.x,0.0),baseSnowHeight);
+    float hU  = GetSnowHeightByUV(uv + float2(0.0,offset.y),baseSnowHeight);
+    float hD =  GetSnowHeightByUV(uv - float2(0.0,offset.y),baseSnowHeight);
+    
+    float dHdx  =(hR-hL)/worldSpan;
+    float dHdz  =(hU-hD)/worldSpan;
+    
+    float3 RecNormal = normalize(float3(
+                originalNormal.x - dHdx,
+                originalNormal.y,
+                originalNormal.z)
+    ); 
+    
+    return RecNormal;
+    
+    
+    
+    
+}
 
 
 
