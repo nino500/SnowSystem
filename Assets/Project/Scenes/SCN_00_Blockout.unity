@@ -2682,13 +2682,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373055313}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0047287815, y: 0.49379823, z: -0.86947966, w: -0.012087559}
+  m_LocalRotation: {x: -0.00071428297, y: -0.17851646, z: 0.9838008, w: 0.016349996}
   m_LocalPosition: {x: -14.144794, y: 3.2055204, z: -20.4586}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -1020.817, y: -360.415, z: 538.171}
+  m_LocalEulerAnglesHint: {x: 20.562, y: -360.443, z: 538.015}
 --- !u!1 &380327396 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2623482520892340244, guid: 3e8882ef32fcbe74ca47bd6d40b6d398,
@@ -2823,7 +2823,7 @@ GameObject:
   - component: {fileID: 396590512}
   - component: {fileID: 396590511}
   - component: {fileID: 396590510}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Debug
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2871,7 +2871,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 69286137730cad44db1b6276816df750, type: 2}
+  - {fileID: 2100000, guid: e37a3f643549042449025adbc593a8bc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2910,7 +2910,7 @@ Transform:
   m_GameObject: {fileID: 396590509}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.92419314, w: -0.38192555}
-  m_LocalPosition: {x: -7.587, y: 5.61, z: -12.38}
+  m_LocalPosition: {x: -7.587, y: 1.05, z: -13.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5323,7 +5323,7 @@ MonoBehaviour:
   target: {fileID: 917328022}
   worldY: -10
   fadeSpeed: 0
-  bermsStrength: 0.76
+  bermsStrength: 1.06
   maxBermsHeight: 0.15
   accumulateMaterial: {fileID: 2100000, guid: fd907cee595d798449cca3e49c1b3545, type: 2}
   tempRT: {fileID: 8400000, guid: f7c9a14bb6b70454ebac60500fd3a5c7, type: 2}

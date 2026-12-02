@@ -20,6 +20,7 @@ float _GlobalSnowThickness;//全局雪厚度
 float _GlobalSnowCoverage;  // [v0.2 新增] 全局铺开率 (0~1)
 
 
+//-----------------------------------------1.通用工具函数-----------------------------------------
 //v0.5 World->uv 归一化映射复用
 bool TryWorldToUV(float3 basePosWS,out float2 uv)
 {
@@ -95,6 +96,8 @@ float4 SampleSnowTrack(float3 basePosWS)
 }
 
 
+//----------------------------------------2.雪地高度获取入口---------------------------
+
 
 //v0.3 采样雪地轨迹图
 //v0.4 新增berms通道
@@ -134,7 +137,7 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
 }
 
 
-
+//----------------------------------------3.重建法线--------------------
 //v0.5 法线重建:需要区分物体（是否进行顶点偏移）
 float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeThreshold,
     float slopeSmoothness,float normalStrength)
@@ -182,9 +185,38 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
     
 }
 
+//---------------------------------------4.曲面细分辅助函数------------------------
+
+
+//判断世界坐标位置有没有交互痕迹
+//作为01Mask判断，只要有痕迹，就拉满！
+float GetPointTrackMask(float3 posWS)
+{
+    float2 uv;
+    if (!TryWorldToUV(posWS,uv))return 0.0;
+    
+    float4 track = SampleSnowTrack(uv);
+    return saturate((track.r+ track.g)*100.0);
+}
 
 
 
+
+//根据 距离 + 雪痕 获取细分因子
+float GetEdgeTessFactor(float3 posWS_A,float3 posWS_B,float minTess,float maxTess,float maxDist)
+{
+    float3 mid = 0.5*(posWS_A + posWS_B);
+    
+    float dist = distance(mid,_WorldSpaceCameraPos);
+    
+    float tessFactor =  saturate(1.0 - (dist-0.4*maxDist)/(0.6*maxDist));//保证小于0.4maxDist时，细分最大
+    if (tessFactor < 0.001) return minTess;
+    float trackMask0 = max(GetPointTrackMask(posWS_A),GetPointTrackMask(posWS_B));
+    float finalTrackMask = max(GetPointTrackMask(mid),trackMask0);
+    
+    return lerp(minTess,maxTess,finalTrackMask*tessFactor);
+  
+}
 
 
 #endif
