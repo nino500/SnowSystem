@@ -1,4 +1,4 @@
-Shader "Custom/WriteFootDepth"
+Shader "SnowSystem/WriteFootDepth"
 {
     Properties
     {
@@ -82,7 +82,8 @@ Shader "Custom/WriteFootDepth"
                 float surfaceY = heightY;
                 float topY = surfaceY + _GlobalSnowThickness;
                 
-                float depth = clamp(topY - input.positionWS.y, 0.0,_GlobalSnowThickness)*skyOcclusion;
+                float d = smoothstep(0.0,max(1e-4,_GlobalSnowThickness),topY - input.positionWS.y)*_GlobalSnowThickness;
+                float depth = d*skyOcclusion;
                 //snowMask遮罩，如果被遮挡那么直接为0，depth计入0
                 
                 

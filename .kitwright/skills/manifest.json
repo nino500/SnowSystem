@@ -1,6 +1,7 @@
 {
     "platforms": [
-        "codex"
+        "codex",
+        "agents"
     ],
     "skillVersions": [
         {
@@ -9,6 +10,7 @@
         }
     ],
     "managedFiles": [
+        ".agents/skills/unity-mcp-workflow/SKILL.md",
         ".codex/skills/unity-mcp-workflow/SKILL.md"
     ]
 }

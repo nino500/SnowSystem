@@ -9,7 +9,7 @@ public class SnowWeatherSystem : MonoBehaviour
     public Camera topDownCamera;
     public GameObject target;
     public float maxWorldY = 35f;
-    public float minWordY = 0f;
+    public float minWordY = -5f;
     public RenderTexture heightRT;
 
     [Header("覆雪参数")] public float _GlobalSnowProgress = 0.4f;//全局雪进度
@@ -54,14 +54,14 @@ public class SnowWeatherSystem : MonoBehaviour
         topDownCamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         
         topDownCamera.nearClipPlane = 0.1f;
-        topDownCamera.farClipPlane = maxWorldY - minWordY + 5f;
+        topDownCamera.farClipPlane = maxWorldY - minWordY;
 
         topDownCamera.clearFlags = CameraClearFlags.SolidColor;
         topDownCamera.backgroundColor = Color.black;
         
         
         Vector4 _SnowWorldArea = new Vector4(targetPosition.x,targetPosition.z,GroundSize,1f/GroundSize); //xy为场景中心位置， z为区域边长，w为1/边长
-        Vector4 _TopDownHeightRange =  new Vector4(minWordY-5f,maxWorldY-0.1f,0.0f,0.0f);//相机深度范围.x为底面高度，y为总范围
+        Vector4 _TopDownHeightRange =  new Vector4(minWordY,maxWorldY-minWordY-0.1f,0.0f,0.0f);//相机深度范围.x为底面高度，y为总范围
         
  
 
@@ -69,6 +69,9 @@ public class SnowWeatherSystem : MonoBehaviour
         Shader.SetGlobalVector(snowWorldAreaId,_SnowWorldArea);
         Shader.SetGlobalVector(topDownHeightRangeId,_TopDownHeightRange);
         Shader.SetGlobalTexture(_TopDownHeightRTId,heightRT);
+        
+        topDownCamera.Render();
+        topDownCamera.enabled = false;
     }
 
     void Update()
@@ -76,8 +79,10 @@ public class SnowWeatherSystem : MonoBehaviour
         
         float _GlobalSnowCoverage  = Mathf.Clamp01(_GlobalSnowProgress/0.4f);
         float SnowThicknessFactor = Mathf.Clamp01((_GlobalSnowProgress-0.4f)/0.6f);
-        
-        Shader.SetGlobalFloat(GlobalSnowThicknessId,SnowThicknessFactor*maxSnowThickness);
+
+        float epsThickness = _GlobalSnowCoverage * 0.04f;
+        float thickness = SnowThicknessFactor * maxSnowThickness;
+        Shader.SetGlobalFloat(GlobalSnowThicknessId,Mathf.Max(epsThickness,thickness));
         Shader.SetGlobalFloat(GlobalSnowCoverageId,_GlobalSnowCoverage);
 
     }

@@ -29,7 +29,7 @@ bool TryWorldToUV(float3 basePosWS,out float2 uv)
     //雪地的位置由transform中心决定，所以这里的算的相对位置也是相对中心的
     //uv范围也要补偿成中心，所以加0.5
      uv = (basePosWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
-    return (uv.x >= 0.0||uv.x < 1.0||uv.y >= 0.0||uv.y < 1.0);
+    return (uv.x >= 0.0&&uv.x < 1.0&&uv.y >= 0.0&&uv.y < 1.0);
 }
 
 
@@ -113,6 +113,7 @@ float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹
     float berms = snowTrack.g*saturate(baseSnowHeight/0.03); //mask筛选，保证无雪的地方没有隆起
     
     return max(0.0,baseSnowHeight-depression) + berms;
+    
 }
 
 
@@ -160,7 +161,7 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
     
     float2 texelSize = _GlobalSnowTrack_TexelSize.x>0.0?_GlobalSnowTrack_TexelSize.xy:float2(1/1024,1/1024);
     
-    float2 offset = texelSize*1.5;
+    float2 offset = texelSize;
     float worldSpan = _SnowWorldArea.z*offset.x*2.0;
     
     //开始邻近采样比较
@@ -217,6 +218,7 @@ float GetEdgeTessFactor(float3 posWS_A,float3 posWS_B,float minTess,float maxTes
     return lerp(minTess,maxTess,finalTrackMask*tessFactor);
   
 }
+
 
 
 #endif

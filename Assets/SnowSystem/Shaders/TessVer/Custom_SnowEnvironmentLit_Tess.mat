@@ -63,7 +63,7 @@ Material:
     - _TessFactor: 4
     - _TessMaxDistance: 25
     - _TrackEraseStrength: 0
-    - _TrackNormalStrength: 1.2
+    - _TrackNormalStrength: 1.51
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CompactedTint: {r: 0.6843478, g: 0.8136337, b: 0.99371064, a: 1}

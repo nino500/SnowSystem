@@ -1,4 +1,4 @@
-Shader "Custom/SnowTrailAccumulate"
+Shader "SnowSystem/SnowTrailAccumulate"
 {
     Properties
     {
@@ -85,6 +85,23 @@ Shader "Custom/SnowTrailAccumulate"
             }
             
             
+            float GetBerms(float2 uv,float2 offset,float depth)
+            {
+                float depL = GetCombineDepth(uv - float2(offset.x,0.0));
+                float depR = GetCombineDepth(uv + float2(offset.x,0.0));
+                float depU = GetCombineDepth(uv + float2(0.0,offset.y));
+                float depD = GetCombineDepth(uv - float2(0.0,offset.y));
+                
+                float avgNeighbor = 0.25*(depD+depL+depR+depU);
+                
+                float berms  = clamp((avgNeighbor - depth)*_BermsStrength,0.0,_MaxBermsHeight);
+                return berms;
+            }
+            
+          
+            
+            
+            
             half4 frag(Varyings input) : SV_Target
             {
                 
@@ -92,17 +109,9 @@ Shader "Custom/SnowTrailAccumulate"
                 float finalDepth = GetCombineDepth(input.uv);
                 
                 //2.G通道，存储Berms边缘隆起，之后采样并通过snowmask过滤
-                float2  offset = _MainTex_TexelSize.xy * 2.5;
-                
-                float depL = GetCombineDepth(input.uv - float2(offset.x,0.0));
-                float depR = GetCombineDepth(input.uv + float2(offset.x,0.0));
-                float depU = GetCombineDepth(input.uv + float2(0.0,offset.y));
-                float depD = GetCombineDepth(input.uv - float2(0.0,offset.y));
-                
-                float avgNeighbor = 0.25*(depD+depL+depR+depU);
-                
-                float berms  = clamp((avgNeighbor - finalDepth)*_BermsStrength,0.0,_MaxBermsHeight);
-                
+                float2  offset = _MainTex_TexelSize.xy * 3.0;
+                float berms = GetBerms(input.uv,offset,finalDepth);
+             
                 //3.B通道，压实度。深度超过6cm就计满1。随时间回复
                 float prevComp = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).b - _FadeAmount*3.0);
                 float newComp = saturate(SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(input.uv.x,1.0-input.uv.y)).r/0.06) ;

@@ -20,7 +20,6 @@ public class FootDepthTest : MonoBehaviour
     public Material accumulateMaterial;
     
     
-    
     public RenderTexture tempRT;
     public RenderTexture pingRT;
     public RenderTexture pongRT;
@@ -33,8 +32,8 @@ public class FootDepthTest : MonoBehaviour
     void Start()
     {
         //1.RT
-        pingRT = CreatePersistRT(512);
-        pongRT = CreatePersistRT(512);
+        pingRT = CreatePersistRT(1024);
+        pongRT = CreatePersistRT(1024);
         
         
         
@@ -97,15 +96,13 @@ public class FootDepthTest : MonoBehaviour
         accumulateMaterial.SetFloat("_FadeAmount",fadeSpeed*Time.deltaTime);
         accumulateMaterial.SetFloat("_BermsStrength",bermsStrength);
         accumulateMaterial.SetFloat("_MaxBermsHeight",maxBermsHeight);
-        
         Graphics.Blit(pingRT,pongRT,accumulateMaterial);
-
 
         var temp = pingRT;
         pingRT = pongRT;
         pongRT = temp;
 
-        
+
         
         if (debugUI != null)
         {

@@ -102,7 +102,7 @@ SnowSurfaceOutput GetSnowSurfaceOutput(half3 baseAlbedo,half3 baseNormalTS,half 
     //v0.6 通过压实度插值雪材质参数
     //蓬松雪->压平法线 + 高反光光滑度 + 冷蓝色调
     half3 finalSnowAlbedo = lerp(snowAlbedo,snowAlbedo*compactedTint,compaction);
-    half3 finalSnowSmoothness = lerp(snowSmoothness,compactedSmoothness,compaction);
+    half finalSnowSmoothness = lerp(snowSmoothness,compactedSmoothness,compaction);
     half3 finalSnowNormalTS = lerp(snowNormalTS,half3(0,0,1),compaction*0.7);
     
     
