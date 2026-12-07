@@ -41,26 +41,30 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SnowMap:
-        m_Texture: {fileID: 2800000, guid: a274f866dce544d4ab45cceb0e8595d8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 62fd78c87138de343942233f850e0364, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SnowNormalMap:
-        m_Texture: {fileID: 2800000, guid: 8845b9fb009d2da4994149796e2531cc, type: 3}
+        m_Texture: {fileID: 2800000, guid: 125525b183a886542ae7d133f6627981, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SnowRoughnessMap:
-        m_Texture: {fileID: 2800000, guid: 125f4d9087b25b248ac8cfba96900101, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0a04576a74ee49541aea084aff7c5505, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BaseTiling: 0.5
+    - _CompactedSmoothness: 0.82
     - _EnableVertexSnow: 1
     - _HeightContrast: 0.45
     - _SlopeSmoothness: 0.2
     - _SlopeThreshold: 0.16
     - _SnowTiling: 1
+    - _TrackEraseStrength: 0
+    - _TrackNormalStrength: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CompactedTint: {r: 0.68, g: 0.78, b: 0.92, a: 1}
     - _SnowColor: {r: 0.82, g: 0.85, b: 0.9, a: 1}
   m_BuildTextureStacks: []

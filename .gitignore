@@ -6,8 +6,9 @@
 # See: https://github.com/github/gitignore/tree/main/Global
 #
 
-.codex
-.kitwright
+.codex/
+.agents/
+.kitwright/
 AGENTS.md
 Docs/
 
