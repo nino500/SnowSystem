@@ -33,8 +33,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BlurRadius: 0.004
-    - _DepthIntensity: 1
-    - _RimIntensity: 2.5
+    - _BermsBound: 1.5
+    - _BlurRadius: 0.64
+    - _DepthIntensity: 2.24
+    - _RimIntensity: 1.7
     m_Colors: []
   m_BuildTextureStacks: []

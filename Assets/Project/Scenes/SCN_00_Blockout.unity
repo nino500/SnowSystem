@@ -2835,6 +2835,7 @@ GameObject:
   - component: {fileID: 396590512}
   - component: {fileID: 396590511}
   - component: {fileID: 396590510}
+  - component: {fileID: 396590514}
   m_Layer: 6
   m_Name: Debug
   m_TagString: Untagged
@@ -2922,12 +2923,26 @@ Transform:
   m_GameObject: {fileID: 396590509}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.92419314, w: -0.38192555}
-  m_LocalPosition: {x: -7.587, y: 1.05, z: -13.29}
+  m_LocalPosition: {x: -7.587, y: 0.807, z: -13.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 224.906}
+--- !u!114 &396590514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396590509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f7cc81d021407d4caabf758009d621d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 354503502}
+  speed: 1
 --- !u!1 &399686560
 GameObject:
   m_ObjectHideFlags: 0
@@ -5317,7 +5332,7 @@ MonoBehaviour:
   maxWorldY: 35
   minWordY: -5
   heightRT: {fileID: 8400000, guid: 79b8e8a3e16817d4a87c903044afc5ad, type: 2}
-  _GlobalSnowProgress: 0.67
+  _GlobalSnowProgress: 0.26
   maxSnowThickness: 0.5
   vfx: {fileID: 1225388920}
   player: {fileID: 354503502}
@@ -5337,13 +5352,16 @@ MonoBehaviour:
   bottomUpCamera: {fileID: 1140772712}
   target: {fileID: 917328022}
   worldY: -10
-  fadeSpeed: 0.05
+  fadeSpeed: 0
   bermsStrength: 0.5
   maxBermsHeight: 0.15
   accumulateMaterial: {fileID: 2100000, guid: fd907cee595d798449cca3e49c1b3545, type: 2}
+  BlurAndSubtractMaterial: {fileID: 2100000, guid: ef6c049ea15cb05499988966d101bdfc,
+    type: 2}
   tempRT: {fileID: 8400000, guid: f7c9a14bb6b70454ebac60500fd3a5c7, type: 2}
   pingRT: {fileID: 0}
   pongRT: {fileID: 0}
+  blurRT: {fileID: 0}
   debugUI: {fileID: 1652619253}
 --- !u!1 &545408455 stripped
 GameObject:
@@ -7440,7 +7458,7 @@ PrefabInstance:
     - target: {fileID: 2119775930974504096, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -7.48
       objectReference: {fileID: 0}
     - target: {fileID: 2119775930974504096, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
@@ -7450,7 +7468,7 @@ PrefabInstance:
     - target: {fileID: 2119775930974504096, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.33
+      value: -17.33
       objectReference: {fileID: 0}
     - target: {fileID: 2119775930974504096, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
@@ -7555,7 +7573,7 @@ PrefabInstance:
     - target: {fileID: 3203261902030644824, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.887
+      value: -1.8870001
       objectReference: {fileID: 0}
     - target: {fileID: 3203261902030645159, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
@@ -7680,7 +7698,7 @@ PrefabInstance:
     - target: {fileID: 5542111180780342647, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.887
+      value: -1.8870001
       objectReference: {fileID: 0}
     - target: {fileID: 5586559825752430727, guid: c708a3b79cd542b42bbfedb17e213bc1,
         type: 3}
@@ -12036,8 +12054,8 @@ Transform:
   m_GameObject: {fileID: 1936110655}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.04, z: 0.05}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0, y: -0.05, z: 0.05}
+  m_LocalScale: {x: 0.05, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2118606188}
@@ -12239,8 +12257,8 @@ Transform:
   m_GameObject: {fileID: 1970755841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.04, z: -0.05}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0, y: 0.05, z: -0.05}
+  m_LocalScale: {x: 0.05, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1204456014}

@@ -11,30 +11,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="047f8d2e-d39c-4c75-a00f-8e707eb8a90e" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.agents/mcp_config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.agents/skills/unity-mcp-workflow/SKILL.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.codex/config.toml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.codex/skills/unity-mcp-workflow/SKILL.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Floor.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Floor.mat" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Stairs.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Stairs.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/SnowWeatherSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/SnowWeatherSystem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Base/Custom_SnowTrailAccumulate.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Base/Custom_SnowTrailAccumulate.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_arm_2k.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_arm_2k.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_diff_2k.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_diff_2k.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_nor_gl_2k.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_nor_gl_2k.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_rough_2k.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Textures/snow/snow_02_rough_2k.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/VFXManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/VFXManager.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/BlurAndSubtract.shader" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/BlurAndSubtract.shader.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Custom_SnowTrailAccumulate.mat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Custom_SnowTrailAccumulate.mat.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Hidden_BlurAndSubtract.mat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Hidden_BlurAndSubtract.mat.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/SnowAccumulate.shader" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/SnowAccumulate.shader.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/TessVer/SnowEnvironmentLit_Tess.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/TessVer/SnowEnvironmentLit_Tess.shader" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,9 +44,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/8cdc7e7e8a17404287a8b220eb9eec72177a00/ad/6c7f0aed/Mathf.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/8cdc7e7e8a17404287a8b220eb9eec72177a00/d6/6a7c6a40/GameObject.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Project/Skybox/CustomSkybox.shader" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Scripts/SnowWindManager.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/BlurAndSubtract.shader" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/SnowAccumulate.shader" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/Blur/BlurAndSubtract.shader" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowCommon.hlsl" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/SnowSystem/Shaders/TessVer/debug_TrailRT.shader" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.kitwright.unity.mcp@53a396bccb/Editor/MCP/Server/ServerToken.cs" root0="SKIP_HIGHLIGHTING" />
@@ -177,7 +167,7 @@
       <workItem from="1796211712413" duration="7543000" />
       <workItem from="1796298524420" duration="6691000" />
       <workItem from="1796368987936" duration="12221000" />
-      <workItem from="1796637128945" duration="2108000" />
+      <workItem from="1796637128945" duration="12128000" />
     </task>
     <servers />
   </component>

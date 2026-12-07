@@ -488,7 +488,8 @@ Shader "SnowSystem/SnowEnvironmentLit_Tess"
                 Varyings output;
                 float3 positionWS = TransformObjectToWorld(data.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(data.normalOS,true);
-                
+                //法线重建
+                float3 recNormalWS = GetReconstructedSnowNormal(positionWS,normalWS,_SlopeThreshold,_SlopeSmoothness,_TrackNormalStrength);
                 //雪地顶点向上偏移
                 positionWS.y += GetSnowVertexOffset(positionWS,normalWS,_SlopeThreshold,_SlopeSmoothness);
                 
@@ -501,8 +502,10 @@ Shader "SnowSystem/SnowEnvironmentLit_Tess"
                 
                 #endif
                 
+                
+                
                 //沿法线偏移和深度钳制，分别解决阴影痤疮和近平面裁剪问题
-                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS,normalWS,lightDirection));
+                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS,recNormalWS,lightDirection));
                 
                 #if defined(UNITY_REVERSED_Z)
                 

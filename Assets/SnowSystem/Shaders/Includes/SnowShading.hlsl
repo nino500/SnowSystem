@@ -42,7 +42,7 @@ half3 ComputeSnowEmission(float3 basePosWS,float3 normalWS,float3 mainLightDir,
     
     //sss color
     half3 sssColor = half3(0.16, 0.28, 0.45);
-    
+    //half3 sssColor = half3(1.0,0.0,0.0);
     half3 sss = sssColor*lightColor*(0.18*wrapNdotL + backScatterFactor*0.25)*(1.0+compaction*3.0);//compaction越高透射越明显
     
     

@@ -9,7 +9,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: Ground
   m_Shader: {fileID: 4800000, guid: 3a8f391f598f2c247841c1995f2da73c, type: 3}
-  m_Parent: {fileID: 0}
+  m_Parent: {fileID: 2100000, guid: e37a3f643549042449025adbc593a8bc, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ENABLE_VERTEX_SNOW
@@ -24,26 +24,6 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _BaseHeightMap:
-        m_Texture: {fileID: 2800000, guid: 120e6c9cb9a322b46b55ef84d2111174, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: aff923e81f2f9a34e916ee0d84ff3afe, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BaseNormalMap:
-        m_Texture: {fileID: 2800000, guid: a5f85dbaa8431174a810652feb3fa34f, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BaseRoughnessMap:
-        m_Texture: {fileID: 2800000, guid: 2fbac2311d04e6c42b0cdd9fc34e09ba, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _SnowMap:
         m_Texture: {fileID: 2800000, guid: 62fd78c87138de343942233f850e0364, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -64,13 +44,10 @@ Material:
     - _HeightContrast: 0.09
     - _SlopeSmoothness: 0.194
     - _SlopeThreshold: 0.07
-    - _SnowTiling: 1
     - _TessFactor: 10
-    - _TessMaxDistance: 25
-    - _TrackEraseStrength: 0
-    - _TrackNormalStrength: 0.93
+    - _TrackNormalStrength: 1.5
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CompactedTint: {r: 0.8805031, g: 0.8805031, b: 0.8805031, a: 1}
-    - _SnowColor: {r: 0.92, g: 0.94, b: 0.97, a: 1}
+    - _SnowColor: {r: 0.72641504, g: 0.8404088, b: 1, a: 1}
   m_BuildTextureStacks: []

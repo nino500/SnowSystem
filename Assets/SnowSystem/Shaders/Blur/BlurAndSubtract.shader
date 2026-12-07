@@ -7,6 +7,7 @@ Shader "Hidden/BlurAndSubtract"
         _BlurRadius ("Blur Radius", Float) = 0.004
         _RimIntensity ("Rim Intensity", Float) = 2.5
         _DepthIntensity ("Depth Intensity", Float) = 1.0
+        _BermsBound("Berms Bound",Range(1.5,2)) = 0.1 
     }
 
     HLSLINCLUDE
@@ -31,6 +32,7 @@ Shader "Hidden/BlurAndSubtract"
     CBUFFER_START(UnityPerMaterial)
         float4 _MainTex_TexelSize;
         float _BlurRadius;
+        float _BermsBound;
         float _RimIntensity;
         float _DepthIntensity;
     CBUFFER_END
@@ -65,21 +67,30 @@ Shader "Hidden/BlurAndSubtract"
                 
                 half4 depth = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 
-                half col = depth.r * weights[0];
+                half blur_s = depth.r * weights[0];
                 for (int i = 1; i < 4; i++)
                 {
-                    float2 offset = float2(1.0,0.0) * (_BlurRadius * i);
-                    col += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).r * weights[i];
-                    col += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).r * weights[i];
+                    float2 offset = float2(1.0,0.0) * (_MainTex_TexelSize.x*_BlurRadius * i);
+                    blur_s += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).r * weights[i];
+                    blur_s += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).r * weights[i];
                 }
                 
-                return half4(depth.r,col,depth.b,1.0);
+                half blur_b = depth.r * weights[0];
+                for (int i = 1; i < 4; i++)
+                {
+                    float2 offset = float2(1.0,0.0) * (_BermsBound*_MainTex_TexelSize.x*_BlurRadius * i);
+                    blur_b += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).r * weights[i];
+                    blur_b += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).r * weights[i];
+                }
+                
+                
+                return half4(depth.r,blur_s,depth.b,blur_b);
                
             }
             ENDHLSL
         }
 
-        // Pass 1: 垂直高斯模糊
+        // Pass 1: 垂直高斯模糊+ 最终合成
         Pass
         {
             Name "VerticalBlur"
@@ -93,41 +104,34 @@ Shader "Hidden/BlurAndSubtract"
                 
                 half4 depth = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 
-                half col = depth.g * weights[0];
+                half blur_s = depth.g * weights[0];
                 for (int i = 1; i < 4; i++)
                 {
-                    float2 offset = float2(0.0,1.0) * (_BlurRadius * i);
-                    col += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).g * weights[i];
-                    col += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).g * weights[i];
+                    float2 offset = float2(0.0,1.0) * (_MainTex_TexelSize.y*_BlurRadius * i);
+                    blur_s += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).g * weights[i];
+                    blur_s += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).g * weights[i];
                 }
                 
-                return half4(depth.r,col,depth.b,1.0);
-            }
-            ENDHLSL
-        }
-
-        // Pass 2: 相减提取边缘隆起并合成最终高度
-        Pass
-        {
-            Name "CombineSnowRim"
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment FragCombine
-
-            half4 FragCombine(Varyings input) : SV_Target
-            {
-                half4 RT = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half blur_b = depth.a * weights[0];
+                for (int i = 1; i < 4; i++)
+                {
+                    float2 offset = float2(0.0,1.0) * (_BermsBound*_MainTex_TexelSize.y*_BlurRadius * i);
+                    blur_b += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + offset).a * weights[i];
+                    blur_b += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - offset).a * weights[i];
+                }
                 
-                half depth = RT.r;
-                half blur = RT.g;
                 
-
+                
+                //合成berms图
                 // 核心公式：模糊图减去原图，Clamp到0以上得到边缘隆起
-                half rim = saturate(blur - depth) * _RimIntensity;
+                half rim = saturate(blur_b - blur_s) * _RimIntensity;
                 
-                return half4(RT.r,rim,RT.b,1.0);
+                
+                return half4(blur_s*_DepthIntensity,rim,depth.b,1.0);
             }
             ENDHLSL
         }
+
+      
     }
 }

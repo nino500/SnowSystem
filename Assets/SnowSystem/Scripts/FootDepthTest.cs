@@ -18,12 +18,14 @@ public class FootDepthTest : MonoBehaviour
     public float bermsStrength;
     public float maxBermsHeight;
     public Material accumulateMaterial;
+    public Material BlurAndSubtractMaterial;
     
     
     public RenderTexture tempRT;
     public RenderTexture pingRT;
     public RenderTexture pongRT;
-
+    public RenderTexture blurRT;
+    
     public RawImage debugUI;
     
     private readonly int GlobalSnowTrackID = Shader.PropertyToID("_GlobalSnowTrack");
@@ -34,7 +36,7 @@ public class FootDepthTest : MonoBehaviour
         //1.RT
         pingRT = CreatePersistRT(1024);
         pongRT = CreatePersistRT(1024);
-        
+        blurRT = CreatePersistRT(1024);
         
         
         //2.设置地底正交相机
@@ -97,27 +99,35 @@ public class FootDepthTest : MonoBehaviour
         accumulateMaterial.SetFloat("_BermsStrength",bermsStrength);
         accumulateMaterial.SetFloat("_MaxBermsHeight",maxBermsHeight);
         Graphics.Blit(pingRT,pongRT,accumulateMaterial);
-
-        var temp = pingRT;
-        pingRT = pongRT;
-        pongRT = temp;
+        
+        var temp = pongRT;
+        pongRT = pingRT;
+        pingRT = temp; //保留原始积累深度结果
+        
+        
+        Graphics.Blit(pingRT,blurRT, BlurAndSubtractMaterial, 0);
+        Graphics.Blit(blurRT, pongRT, BlurAndSubtractMaterial, 1);
+        
+       
+        
 
 
         
         if (debugUI != null)
         {
-            debugUI.texture = pingRT;
+            debugUI.texture =  pongRT;
         }
         
         
-        Shader.SetGlobalTexture(GlobalSnowTrackID, pingRT);
+        Shader.SetGlobalTexture(GlobalSnowTrackID, pongRT);
     }
 
 
     private void OnDestroy()
     {
         if(pingRT != null)pingRT.Release();
-        if(pingRT != null)pongRT?.Release();
+        if(pongRT != null)pongRT?.Release();
+        if(blurRT != null)blurRT?.Release();
         
     }
 }
