@@ -320,6 +320,7 @@ Shader "SnowSystem/SnowEnvironmentLit_Tess"
             surfaceData.metallic = 0.04;
             surfaceData.emission = snowSurface.emission; //snow sss
             
+            
                   
             float4 tangentWS = normalize(input.tangentWS);
             float3 bitangentWS = cross(normalWS,tangentWS.xyz)*tangentWS.w*GetOddNegativeScale();
@@ -373,7 +374,6 @@ Shader "SnowSystem/SnowEnvironmentLit_Tess"
             ZTest LEqual
             
             HLSLPROGRAM
-            
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             

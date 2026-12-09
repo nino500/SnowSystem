@@ -14,18 +14,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.YTBeer/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Scenes/SCN_00_Blockout.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Materials/Ground.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Scripts/FootDepthTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Base/Custom_SnowTrailAccumulate.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Base/Custom_SnowTrailAccumulate.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/BlurAndSubtract.shader" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/BlurAndSubtract.shader.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Custom_SnowTrailAccumulate.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Custom_SnowTrailAccumulate.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Hidden_BlurAndSubtract.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/Hidden_BlurAndSubtract.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/SnowAccumulate.shader" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/BlurBerms/SnowAccumulate.shader.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Includes/SnowShading.hlsl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Setting/FootDepthRenderer_Renderer.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Setting/FootDepthRenderer_Renderer.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Blur/BlurAndSubtract.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Blur/BlurAndSubtract.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Blur/Hidden_BlurAndSubtract.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/Blur/Hidden_BlurAndSubtract.mat" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/TessVer/SnowEnvironmentLit_Tess.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SnowSystem/Shaders/TessVer/SnowEnvironmentLit_Tess.shader" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -167,7 +158,8 @@
       <workItem from="1796211712413" duration="7543000" />
       <workItem from="1796298524420" duration="6691000" />
       <workItem from="1796368987936" duration="12221000" />
-      <workItem from="1796637128945" duration="12128000" />
+      <workItem from="1796637128945" duration="13349000" />
+      <workItem from="1796791409712" duration="5159000" />
     </task>
     <servers />
   </component>
