@@ -46,7 +46,7 @@ Material:
     - _SlopeThreshold: 0.07
     - _SnowTiling: 20
     - _TessFactor: 10
-    - _TrackNormalStrength: 1.5
+    - _TrackNormalStrength: 0.94
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CompactedTint: {r: 0.8805031, g: 0.8805031, b: 0.8805031, a: 1}

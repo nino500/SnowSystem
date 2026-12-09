@@ -80,16 +80,16 @@ Shader "Hidden/BlurAndSubtract"
                 {
                     float2 offset = float2(1.0,0.0) * (_MainTex_TexelSize.x*_BlurRadius * i);
                     
-                    half r = SampleRT(input.uv ,offset).r;
-                    half l = SampleRT(input.uv ,-offset).r;
+                    float r = SampleRT(input.uv ,offset).r;
+                    float l = SampleRT(input.uv ,-offset).r;
                     
                     
                     blur_depth +=  r* weights[i];
                     blur_depth +=   l * weights[i];
                     
                     
-                    half depth_sdf_r = saturate(r/0.03);
-                    half depth_sdf_l = saturate(l/0.03);
+                    float depth_sdf_r = saturate(r/0.03);
+                    float depth_sdf_l = saturate(l/0.03);
                     
                     blur_depth_sdf += depth_sdf_r*weights[i];
                     blur_depth_sdf += depth_sdf_l*weights[i];
@@ -121,22 +121,22 @@ Shader "Hidden/BlurAndSubtract"
                 
                 half4 depth = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 
-                half blur_depth = depth.r * weights[0];
-                half blur_depth_sdf = depth.g * weights[0];
+                float blur_depth = depth.r * weights[0];
+                float blur_depth_sdf = depth.g * weights[0];
                 for (int i = 1; i < 4; i++)
                 {
                     float2 offset = float2(0.0,1.0) * (_MainTex_TexelSize.y*_BlurRadius * i);
                     
-                    half u = SampleRT(input.uv ,offset).r;
-                    half d = SampleRT(input.uv ,-offset).r;
+                    float u = SampleRT(input.uv ,offset).r;
+                    float d = SampleRT(input.uv ,-offset).r;
                     
                     
                     blur_depth +=  u* weights[i];
                     blur_depth +=   d * weights[i];
                     
                     
-                    half depth_sdf_r = SampleRT(input.uv ,offset).g;
-                    half depth_sdf_l = SampleRT(input.uv ,-offset).g;
+                    float depth_sdf_r = SampleRT(input.uv ,offset).g;
+                    float depth_sdf_l = SampleRT(input.uv ,-offset).g;
                     
                     blur_depth_sdf += depth_sdf_r*weights[i];
                     blur_depth_sdf += depth_sdf_l*weights[i];

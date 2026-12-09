@@ -102,15 +102,27 @@ float4 SampleSnowTrack(float3 basePosWS)
 //v0.3 采样雪地轨迹图
 //v0.4 新增berms通道
 //v0.5 升级成计算最终雪高，给顶点偏移和法线复用。统一使用UV采样，方便基于TexelSize偏移。
+
+//v2.0 基于模糊算法，计算归一化卷积作为berms参数
 float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹陷和边缘堆积
 {
     
     float4 snowTrack = SampleSnowTrack(uv);
     
-    //v0.5 depression
-    float depression = snowTrack.r;
+    half blur_depth = snowTrack.r;
+    half blur_depth_sdf = snowTrack.g;
+    
+    float avgNearDepth = blur_depth/max(blur_depth_sdf,0.05); //0.05防除0
+    
+    float bermsTerm = smoothstep(0.02,0.20,blur_depth_sdf)*(1.0-smoothstep(0.20,0.45,blur_depth_sdf));
     //v0.5 berms
-    float berms = snowTrack.g*saturate(baseSnowHeight/0.03); //mask筛选，保证无雪的地方没有隆起
+    float berms = min(avgNearDepth*0.35,0.1)*bermsTerm*saturate(baseSnowHeight/0.1); //mask筛选，保证无雪的地方没有隆起
+    
+    
+    
+    //v0.5 depression
+    float depression = avgNearDepth*smoothstep(0.28,0.82,blur_depth_sdf);
+    
     
     return max(0.0,baseSnowHeight-depression) + berms;
     
