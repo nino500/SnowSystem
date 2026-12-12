@@ -20,6 +20,8 @@ float _GlobalSnowThickness;//全局雪厚度
 float _GlobalSnowCoverage;  // [v0.2 新增] 全局铺开率 (0~1)
 
 
+float4 _SnowTrackArea; //滑动窗口中心位置，z为边长，w为1/边长
+
 //-----------------------------------------1.通用工具函数-----------------------------------------
 //v0.5 World->uv 归一化映射复用
 bool TryWorldToUV(float3 basePosWS,out float2 uv)
@@ -31,6 +33,27 @@ bool TryWorldToUV(float3 basePosWS,out float2 uv)
      uv = (basePosWS.xz - _SnowWorldArea.xy)*_SnowWorldArea.w+0.5;
     return (uv.x >= 0.0&&uv.x < 1.0&&uv.y >= 0.0&&uv.y < 1.0);
 }
+
+
+//v2.0 Texel-Snapping
+bool TryWorldToTrackUV(float3 basePosWS, out float2 uv)
+{
+    //世界坐标映射到相机的uv范围，超出范围的截断
+    uv = (basePosWS.xz - _SnowTrackArea.xy)*_SnowTrackArea.w+0.5;
+   return (uv.x >= 0.0&&uv.x < 1.0&&uv.y >= 0.0&&uv.y < 1.0);
+}
+
+
+
+float GetTrackEdgeFade(float2 uv)
+{
+    float sdf =  distance(uv,float2(0.5,0.5));
+    float Fade = 1 - smoothstep(0.42,0.49,sdf);
+    return Fade;
+}
+
+
+
 
 
 //v0.5 获取世界高度
@@ -91,8 +114,8 @@ float4 SampleSnowTrack(float2 uv)
 float4 SampleSnowTrack(float3 basePosWS)
 {
     float2 uv;
-    if (!TryWorldToUV(basePosWS,uv))return 0.0;
-    return SampleSnowTrack(uv);
+    if (!TryWorldToTrackUV(basePosWS,uv))return 0.0; //v2.0修改成滑动窗口
+    return SampleSnowTrack(uv)*GetTrackEdgeFade(uv);
 }
 
 
@@ -106,6 +129,9 @@ float4 SampleSnowTrack(float3 basePosWS)
 //v2.0 基于模糊算法，计算归一化卷积作为berms参数
 float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹陷和边缘堆积
 {
+    //v2.0 snow-snapping fade
+    float Fade = GetTrackEdgeFade(uv);
+    if (Fade < 0.001) return baseSnowHeight;
     
     float4 snowTrack = SampleSnowTrack(uv);
     
@@ -116,15 +142,16 @@ float GetSnowHeightByUV(float2 uv, float baseSnowHeight) //在覆雪基础上凹
     
     float bermsTerm = smoothstep(0.02,0.20,blur_depth_sdf)*(1.0-smoothstep(0.20,0.45,blur_depth_sdf));
     //v0.5 berms
-    float berms = min(avgNearDepth*0.35,0.1)*bermsTerm*saturate(baseSnowHeight/0.1); //mask筛选，保证无雪的地方没有隆起
+    float berms = min(avgNearDepth*0.35,0.04)*bermsTerm*saturate(baseSnowHeight/0.1); //mask筛选，保证无雪的地方没有隆起
     
     
     
     //v0.5 depression
     float depression = avgNearDepth*smoothstep(0.28,0.82,blur_depth_sdf);
     
+  
     
-    return max(0.0,baseSnowHeight-depression) + berms;
+    return max(0.0,baseSnowHeight-depression*Fade) + berms*Fade;
     
 }
 
@@ -140,7 +167,7 @@ float GetSnowVertexOffset(float3 basePosWS,float3 normalWS,float slopeThreshold,
     float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
     float baseSnowHeight =  _GlobalSnowThickness*snowMask;
     float2 uv;
-    if (!TryWorldToUV(basePosWS,uv))return 0.0;
+    if (!TryWorldToTrackUV(basePosWS,uv))return baseSnowHeight;
     
     return GetSnowHeightByUV(uv,baseSnowHeight);
     #else
@@ -157,7 +184,7 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
 {    
     float2 uv;
     float3 originalNormal = normalWS;
-    if (!TryWorldToUV(basePosWS,uv)) return originalNormal; 
+    if (!TryWorldToTrackUV(basePosWS,uv)) return originalNormal; 
         
     float snowMask = GetSnowMask(basePosWS,normalWS,slopeThreshold,slopeSmoothness);
     
@@ -171,10 +198,10 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
     
     
     
-    float2 texelSize = _GlobalSnowTrack_TexelSize.x>0.0?_GlobalSnowTrack_TexelSize.xy:float2(1/1024,1/1024);
+    float2 texelSize = _GlobalSnowTrack_TexelSize.x>0.0?_GlobalSnowTrack_TexelSize.xy:float2(1.0/1024,1.0/1024);
     
     float2 offset = texelSize;
-    float worldSpan = _SnowWorldArea.z*offset.x*2.0;
+    float worldSpan = _SnowTrackArea.z*offset.x*2.0;
     
     //开始邻近采样比较
     float hL  = GetSnowHeightByUV(uv - float2(offset.x,0.0),baseSnowHeight);
@@ -206,8 +233,8 @@ float3 GetReconstructedSnowNormal(float3 basePosWS,float3 normalWS,float slopeTh
 float GetPointTrackMask(float3 posWS)
 {
     float2 uv;
-    if (!TryWorldToUV(posWS,uv))return 0.0;
-    
+    if (!TryWorldToTrackUV(posWS,uv))return 0.0;
+    if (GetTrackEdgeFade(uv) < 0.01) return 0.0;
     float4 track = SampleSnowTrack(uv);
     return saturate((track.r+ track.g)*100.0);
 }

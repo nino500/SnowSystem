@@ -36,6 +36,6 @@ Material:
     - _BermsBound: 1.5
     - _BlurRadius: 1
     - _DepthIntensity: 1
-    - _RimIntensity: 0.62
+    - _RimIntensity: 0.9
     m_Colors: []
   m_BuildTextureStacks: []

@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 3a8f391f598f2c247841c1995f2da73c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _ENABLE_VERTEX_SNOW
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -55,7 +56,7 @@ Material:
     m_Floats:
     - _BaseTiling: 1
     - _CompactedSmoothness: 0.82
-    - _EnableVertexSnow: 0
+    - _EnableVertexSnow: 1
     - _HeightContrast: 0.15
     - _SlopeSmoothness: 0.2
     - _SlopeThreshold: 0.55

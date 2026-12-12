@@ -1,4 +1,4 @@
-Shader "Custom/SnowTrailAccumulate"
+Shader "Custom/TexelSnapping/SnowAccumulate"
 {
     Properties
     {
@@ -47,6 +47,9 @@ Shader "Custom/SnowTrailAccumulate"
             float _FadeAmount;
             float _BermsStrength;
             float _MaxBermsHeight;
+            float2 _DeltaUV;
+            
+            
             struct Attributes
             {
                 float3 positionOS : POSITION;
@@ -73,47 +76,26 @@ Shader "Custom/SnowTrailAccumulate"
             }
 
             
-            float GetCombineDepth(float2 uv)
-            {
-                
-                float prev = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).r - _FadeAmount);
-                float current = SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(uv.x,1.0-uv.y)).r ;
-                
-                float res = max(prev,current);
-                
-                return res;
-            }
-            
-            
-            float GetBerms(float2 uv,float2 offset,float depth)
-            {
-                   float depL = GetCombineDepth(uv - float2(offset.x,0.0));
-                float depR = GetCombineDepth(uv + float2(offset.x,0.0));
-                float depU = GetCombineDepth(uv + float2(0.0,offset.y));
-                float depD = GetCombineDepth(uv - float2(0.0,offset.y));
-                
-                float avgNeighbor = 0.25*(depD+depL+depR+depU);
-                
-                float berms  = clamp((avgNeighbor - depth)*_BermsStrength,0.0,_MaxBermsHeight);
-                return berms;
-            }
-            
-          
-            
-            
-            
             half4 frag(Varyings input) : SV_Target
             {
+                float2 prevUV = input.uv + _DeltaUV;
+                float4 prevSample = 0.0;
+                if (prevUV.x >= 0.0 && prevUV.x < 1.0 && prevUV.y >= 0.0 && prevUV.y < 1.0)
+                {
+                  prevSample = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, prevUV));
+                }
                 
                //1.R通道，存储累计脚印深度
-                float finalDepth = GetCombineDepth(input.uv);
+                float currentDepth = SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(input.uv.x,1.0-input.uv.y)).r;
+                float prevDepth = max(0.0,prevSample.r - _FadeAmount);
+                float finalDepth = max(currentDepth,prevDepth);
                 
                 
                 //3.B通道，压实度。深度超过6cm就计满1。随时间回复
-                float prevComp = max(0.0, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).b - _FadeAmount*3.0);
-                float newComp = saturate(SAMPLE_TEXTURE2D(_TempRT,sampler_TempRT,float2(input.uv.x,1.0-input.uv.y)).r/0.06) ;
                 
-                float compaction = max(prevComp,newComp);
+                float prevComp = max(0.0, prevSample.b - 3.0*_FadeAmount);
+                float currComp = saturate(currentDepth/0.06);
+                float compaction = max(prevComp,currComp);
                 
                 
                 

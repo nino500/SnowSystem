@@ -16,7 +16,7 @@ public class SnowWeatherSystem : MonoBehaviour
 
     public float maxSnowThickness = 0.5f;
 
-    [Header("雪花例子")] public VisualEffect vfx;
+    [Header("雪花粒子")] public VisualEffect vfx;
     public GameObject player;
     public float _Frequency;
 
